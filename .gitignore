@@ -1,0 +1,38 @@
+# Secrets & SSH Keys (NEVER commit)
+*.pem
+*.key
+*.crt
+.env
+.env.*
+!.env.example
+secrets/
+
+# Go build artifacts & binaries
+server
+bin/
+dist/
+*.exe
+*.out
+coverage.out
+
+# Terraform state & local plugins
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+crash.log
+override.tf
+override.tf.json
+
+# Security scan reports (local scratch)
+trivy-report.*
+gosec-report.*
+zap-report.*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
