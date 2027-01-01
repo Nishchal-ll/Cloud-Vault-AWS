@@ -17,7 +17,6 @@ type healthResponse struct {
 	Message string `json:"message"`
 }
 
-// newMux registers all API routes so both main() and unit tests can use it.
 func newMux(logger *slog.Logger) *http.ServeMux {
 	mux := http.NewServeMux()
 
@@ -36,7 +35,6 @@ func newMux(logger *slog.Logger) *http.ServeMux {
 }
 
 func main() {
-	// Structured JSON logs (easy to search in AWS CloudWatch later).
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
 
 	port := os.Getenv("PORT")
@@ -44,7 +42,6 @@ func main() {
 		port = "8080"
 	}
 
-	// Explicit timeouts protect against slow-client (Slowloris) DoS attacks.
 	srv := &http.Server{
 		Addr:              ":" + port,
 		Handler:           newMux(logger),
@@ -54,7 +51,6 @@ func main() {
 		IdleTimeout:       60 * time.Second,
 	}
 
-	// Listen for Ctrl+C (SIGINT) or systemd/Docker stop (SIGTERM).
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
@@ -66,7 +62,6 @@ func main() {
 		}
 	}()
 
-	// Wait until a shutdown signal arrives, then finish in-flight requests cleanly.
 	<-ctx.Done()
 	logger.Info("shutdown signal received, draining connections")
 
